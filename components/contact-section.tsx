@@ -87,32 +87,30 @@ export function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="hero-backdrop py-12 md:py-16 text-white">
+    <section id="contact" className="py-16 md:py-20 bg-green text-white">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <div>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight"><span className="text-brand-bright">Get in touch</span></h2>
-            <p className="mt-3 text-lg leading-relaxed text-slate-300 max-w-xl">
+            <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-white">Get in touch</h2>
+            <p className="mt-2 text-[15px] leading-6 text-white/90 max-w-xl">
               If you'd like to talk through a project, a data engineering role or a platform problem you're working
               on, I'd be glad to hear from you.
             </p>
 
-            <ul className="mt-6 border-t border-white/10">
+            <ul className="mt-8 border-t border-white/25">
               {contactInfo.map((info) => {
                 const IconComponent = info.icon
                 const row = (
-                  <span className="flex items-center gap-4 py-3">
-                    <IconComponent className="h-5 w-5 text-cyan-300 shrink-0" />
-                    <span>
-                      <span className="block text-sm text-slate-400">{info.label}</span>
-                      <span className="block text-base font-medium text-white">{info.value}</span>
-                    </span>
+                  <span className="flex items-center gap-3 py-3">
+                    <IconComponent size={18} strokeWidth={1.5} className="text-yellow shrink-0" />
+                    <span className="w-20 text-[13px] leading-5 text-white/80">{info.label}</span>
+                    <span className="text-[15px] leading-6 text-white">{info.value}</span>
                   </span>
                 )
                 return (
-                  <li key={info.label} className="border-b border-white/10">
+                  <li key={info.label} className="border-b border-white/25">
                     {info.href ? (
-                      <a href={info.href} target="_blank" rel="noopener noreferrer" className="block transition-colors hover:bg-white/5">
+                      <a href={info.href} target="_blank" rel="noopener noreferrer" className="block transition-colors duration-150 hover:bg-white/10">
                         {row}
                       </a>
                     ) : (
@@ -124,39 +122,33 @@ export function ContactSection() {
             </ul>
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-xl border border-white/10 bg-background text-foreground p-6 md:p-8 space-y-4 self-start shadow-2xl shadow-violet-950/50">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">Send a message</h3>
+          <form onSubmit={handleSubmit} className="pop rounded-2xl bg-card text-foreground p-6 space-y-4 self-start">
+            <h3 className="text-[20px] leading-6 font-bold text-foreground">Send a message</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-1.5">Name</label>
-                <Input id="contact-name" name="name" value={formData.name} onChange={handleChange} required />
+                <label htmlFor="contact-name" className="block text-[13px] leading-5 text-muted-foreground mb-2">Name</label>
+                <Input id="contact-name" name="name" value={formData.name} onChange={handleChange} required className="h-10 rounded-lg border-2 border-foreground bg-white text-[15px] text-foreground shadow-none" />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-1.5">Email</label>
-                <Input id="contact-email" name="email" type="email" value={formData.email} onChange={handleChange} required />
+                <label htmlFor="contact-email" className="block text-[13px] leading-5 text-muted-foreground mb-2">Email</label>
+                <Input id="contact-email" name="email" type="email" value={formData.email} onChange={handleChange} required className="h-10 rounded-lg border-2 border-foreground bg-white text-[15px] text-foreground shadow-none" />
               </div>
             </div>
             <div>
-              <label htmlFor="contact-subject" className="block text-sm font-medium text-foreground mb-1.5">Subject</label>
-              <Input id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} required />
+              <label htmlFor="contact-subject" className="block text-[13px] leading-5 text-muted-foreground mb-2">Subject</label>
+              <Input id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} required className="h-10 rounded-lg border-2 border-foreground bg-white text-[15px] text-foreground shadow-none" />
             </div>
             <div>
-              <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-1.5">Message</label>
-              <Textarea id="contact-message" name="message" rows={3} value={formData.message} onChange={handleChange} required />
+              <label htmlFor="contact-message" className="block text-[13px] leading-5 text-muted-foreground mb-2">Message</label>
+              <Textarea id="contact-message" name="message" rows={4} value={formData.message} onChange={handleChange} required className="rounded-lg border-2 border-foreground bg-white text-[15px] text-foreground shadow-none" />
             </div>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 bg-brand rounded-md px-5 py-3 text-base font-semibold text-white transition-transform hover:-translate-y-0.5"
-            >
-              <Send className="h-4 w-4" />
+            <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">
+              <Send size={18} strokeWidth={1.5} />
               Open contact form
             </button>
-            <p className="text-sm text-muted-foreground">
-              This opens a Google Form in a new tab with your details filled in.
-            </p>
+            <p className="text-[13px] leading-5 text-meta">This opens a Google Form in a new tab with your details filled in</p>
             {submitStatus === "success" && (
-              <p role="status" className="rounded-md border border-border bg-accent px-3 py-2 text-sm text-accent-foreground">
+              <p role="status" className="rounded-lg border border-border bg-raised px-3 py-2 text-[13px] leading-5 text-muted-foreground">
                 Contact form opened. Submit it in the new tab to send your message.
               </p>
             )}

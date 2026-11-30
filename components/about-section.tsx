@@ -38,19 +38,16 @@ const publications = [
   },
 ]
 
-const linkClass =
-  "text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-
-const blockHeading = "border-b border-border pb-2 text-lg font-semibold text-foreground"
+const blockHeading = "border-b-2 border-foreground pb-3 text-[17px] leading-6 font-bold text-foreground"
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-12 md:py-16 border-t border-border">
+    <section id="about" className="py-16 md:py-20 bg-tint-yellow border-y-2 border-foreground">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground heading-bar">About</h2>
+        <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-foreground reveal-heading"><span className="marker is-visible" style={{ ["--marker" as string]: "#d62839" }}>About</span></h2>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-3">
-          <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
+        <div className="mt-8 grid gap-12 lg:grid-cols-3">
+          <div className="space-y-4 text-[15px] leading-6 text-muted-foreground">
             <p>
               As a Data Engineer at Central Co-op and a data science graduate of the University of Glasgow, I own an
               enterprise Azure data platform end to end: ingestion, warehousing, reconciliation and governance under UK
@@ -68,20 +65,20 @@ export function AboutSection() {
             <h3 className={blockHeading}>Education and certifications</h3>
             <ul className="mt-4 space-y-2">
               {education.map((item) => (
-                <li key={item.degree} className="text-base">
-                  <span className="font-medium text-foreground">{item.degree}</span>
-                  <span className="text-sm text-muted-foreground">, {item.detail}</span>
+                <li key={item.degree}>
+                  <p className="text-[15px] leading-6 text-foreground">{item.degree}</p>
+                  <p className="text-[13px] leading-5 text-meta">{item.detail}</p>
                 </li>
               ))}
             </ul>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {certifications.map((item) => (
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {certifications.map((item, index) => (
                 <li key={item.name}>
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block rounded-full border border-violet-200 bg-violet-50 px-3 py-0.5 text-sm font-medium text-violet-900 transition-colors hover:bg-violet-100"
+                    className={`chip ${["bg-white", "bg-yellow", "bg-white"][index % 3]} text-foreground`}
                   >
                     {item.name}
                   </a>
@@ -92,21 +89,21 @@ export function AboutSection() {
 
           <div>
             <h3 className={blockHeading}>Publications and achievements</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-4">
               {publications.map((item) => (
-                <li key={item.title} className="text-[15px] leading-snug">
-                  <a href={item.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <li key={item.title}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-link text-[14px] leading-5">
                     {item.title}
                   </a>
-                  <span className="text-sm text-muted-foreground"> ({item.venue})</span>
+                  <p className="mt-1 font-mono text-[12px] leading-4 text-meta">{item.venue}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-6 text-[14px] leading-6 text-muted-foreground">
               Distinguished Services Award and Secretary at Rotaract (500+ events), Sportsmanship Award and gold medals
               in football, softball and cricket at Amity, and a Letter of Recommendation from Heritage Trust Network. I
               also run a YouTube channel,{" "}
-              <a href="https://www.youtube.com/@EvolvingSimran" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <a href="https://www.youtube.com/@EvolvingSimran" target="_blank" rel="noopener noreferrer" className="text-link">
                 Evolving Simran
               </a>
               .

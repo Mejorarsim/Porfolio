@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/reveal"
+
 const skillCategories = [
   {
     title: "Programming & Scripting",
@@ -25,39 +27,35 @@ const skillCategories = [
   },
 ]
 
-const tones = [
-  "border-cyan-200 bg-cyan-50 text-cyan-900 hover:bg-cyan-100",
-  "border-violet-200 bg-violet-50 text-violet-900 hover:bg-violet-100",
-  "border-pink-200 bg-pink-50 text-pink-900 hover:bg-pink-100",
-  "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100",
-  "border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100",
-  "border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-100",
-]
+const tones = ["bg-red text-white", "bg-yellow text-foreground", "bg-green text-white"]
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-12 md:py-16 border-t border-border bg-muted">
+    <section id="skills" className="py-16 md:py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground heading-bar">Skills</h2>
-        <p className="mt-3 text-base text-muted-foreground max-w-2xl">The tools I use, grouped by the job they do</p>
+        <Reveal>
+          <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-foreground">
+            <span className="marker">Skills</span>
+          </h2>
+          <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">The tools I use, grouped by the job they do</p>
+        </Reveal>
 
-        <dl className="mt-6">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, index) => (
-            <div key={category.title} className="grid gap-x-12 gap-y-2 border-t border-border py-3.5 md:grid-cols-[240px_1fr]">
-              <dt className="text-base font-semibold text-foreground">{category.title}</dt>
-              <dd className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className={`rounded-full border px-3 py-0.5 text-sm font-medium transition-colors ${tones[index % tones.length]}`}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </dd>
-            </div>
+            <Reveal key={category.title} delay={index * 70}>
+              <div className="pop pop-hover h-full rounded-2xl bg-card p-6">
+                <h3 className="text-[18px] leading-6 font-bold text-foreground">{category.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className={`chip ${tones[index % tones.length]}`}>
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   )

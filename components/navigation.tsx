@@ -8,6 +8,7 @@ const navItems = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
+  { id: "creator", label: "Creator" },
   { id: "contact", label: "Contact" },
 ]
 
@@ -35,45 +36,50 @@ export function Navigation() {
   }, [])
 
   const linkClass = (id: string) =>
-    `text-sm font-medium transition-colors hover:text-white ${
-      activeSection === id ? "text-cyan-300" : "text-slate-300"
+    `text-[15px] leading-5 font-medium transition-colors duration-150 hover:text-red ${
+      activeSection === id ? "text-red" : "text-foreground"
     }`
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0b1026]/85 backdrop-blur border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background border-b-2 border-foreground">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex justify-between items-center h-16">
-          <a href="#hero" className="font-semibold text-lg tracking-tight text-white">
+          <a href="#hero" className="text-[18px] font-bold tracking-[-0.01em] text-foreground">
             Simran Garg
           </a>
 
           <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className={linkClass(item.id)}>
-                {item.label}
-              </a>
-            ))}
+            {navItems
+              .filter((item) => item.id !== "contact")
+              .map((item) => (
+                <a key={item.id} href={`#${item.id}`} className={linkClass(item.id)}>
+                  {item.label}
+                </a>
+              ))}
+            <a href="#contact" className="btn btn-sm btn-yellow">
+              Contact me
+            </a>
           </div>
 
           <button
             type="button"
-            className="md:hidden p-2 text-white"
+            className="md:hidden p-2 text-foreground"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
           </button>
         </div>
 
         {isOpen && (
-          <div className="md:hidden border-t border-white/10 py-2">
+          <div className="md:hidden border-t border-border py-2">
             {navItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setIsOpen(false)}
-                className={`block py-2 ${linkClass(item.id)} text-base`}
+                className={`block py-2 ${linkClass(item.id)}`}
               >
                 {item.label}
               </a>

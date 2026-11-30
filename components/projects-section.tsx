@@ -29,21 +29,22 @@ function PipelineDiagram() {
     <div
       role="img"
       aria-label="Architecture: Python generator to Apache Kafka to Spark Structured Streaming to PostgreSQL to Streamlit dashboard"
-      className="rounded-lg bg-night p-4"
     >
-      <p className="text-sm font-semibold text-white mb-3">Architecture</p>
-      <div className="flex flex-col items-stretch">
+      <p className="text-[13px] leading-5 font-bold text-foreground">Architecture</p>
+      <div className="mt-3 flex flex-col items-stretch">
         {pipelineStages.map((stage, index) => (
           <div key={stage.name} className="flex flex-col items-center">
-            <div className="w-full rounded-md border border-white/15 bg-white/[0.06] px-4 py-1.5">
-              <p className="text-sm font-semibold text-white">{stage.name}</p>
-              <p className="text-sm text-slate-300">{stage.detail}</p>
+            <div className="w-full rounded-lg border-2 border-foreground bg-tint-yellow px-4 py-2">
+              <p className="text-[14px] leading-5 text-foreground">{stage.name}</p>
+              <p className="font-mono text-[12px] leading-4 text-meta">{stage.detail}</p>
             </div>
-            {index < pipelineStages.length - 1 && <ArrowDown className="h-3.5 w-3.5 my-1 text-cyan-300" aria-hidden="true" />}
+            {index < pipelineStages.length - 1 && (
+              <ArrowDown size={18} strokeWidth={2.5} className="bounce-y my-1 text-red" aria-hidden="true" />
+            )}
           </div>
         ))}
       </div>
-      <p className="text-sm text-slate-300 mt-3">All services run under Docker Compose</p>
+      <p className="mt-3 text-[13px] leading-5 text-meta">All services run under Docker Compose</p>
     </div>
   )
 }
@@ -106,55 +107,45 @@ export function ProjectsSection() {
   ]
 
   return (
-    <section id="projects" className="py-12 md:py-16 border-t border-border">
+    <section id="projects" className="py-16 md:py-20 bg-tint-green border-y-2 border-foreground">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground heading-bar">Projects</h2>
-        <p className="mt-3 text-base text-muted-foreground max-w-2xl">
-          Three projects, each with the problem, the approach and what came out of it
-        </p>
+        <Reveal>
+          <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-foreground">
+            <span className="marker" style={{ ["--marker" as string]: "#ffd23f" }}>Projects</span>
+          </h2>
+          <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">
+            Three projects, each with the problem, the approach and what came out of it
+          </p>
+        </Reveal>
 
-        <div className="mt-8 grid lg:grid-cols-2 gap-5">
-          {projects.map((project) => (
-            <Reveal key={project.title} className={project.lead ? "lg:col-span-2" : ""}>
-            <article className="lift relative h-full overflow-hidden rounded-xl border border-border bg-card p-5 md:p-6">
-              <span aria-hidden="true" className="bg-brand absolute inset-x-0 top-0 h-1" />
-              <div className={project.lead ? "grid md:grid-cols-5 gap-8 md:gap-10" : ""}>
+        <div className="mt-8 grid lg:grid-cols-2 gap-6">
+          {projects.map((project, index) => (
+            <Reveal key={project.title} delay={index * 90} className={project.lead ? "lg:col-span-2" : ""}>
+            <article className="pop pop-hover h-full rounded-2xl bg-card p-6">
+              <div className={project.lead ? "grid md:grid-cols-5 gap-8" : ""}>
                 <div className={project.lead ? "md:col-span-3" : ""}>
-                  <p className="text-sm font-medium text-primary">{project.type}</p>
-                  <h3 className="mt-1 text-xl font-semibold tracking-tight text-foreground text-balance">
-                    {project.title}
-                  </h3>
+                  <p className="inline-block rounded-full border-2 border-foreground bg-green px-3 text-[12px] leading-6 font-semibold text-white">{project.type}</p>
+                  <h3 className="mt-3 text-[22px] leading-7 font-bold text-foreground text-balance">{project.title}</h3>
 
-                  <dl className="mt-4 space-y-2.5">
+                  <dl className="mt-4 space-y-3">
                     {sections(project).map((part) => (
                       <div key={part.label}>
-                        <dt className="text-sm font-semibold text-foreground">{part.label}</dt>
-                        <dd className="mt-0.5 text-[15px] leading-6 text-muted-foreground">{part.text}</dd>
+                        <dt className="text-[13px] leading-5 font-bold text-red">{part.label}</dt>
+                        <dd className="text-[15px] leading-6 text-muted-foreground">{part.text}</dd>
                       </div>
                     ))}
                   </dl>
 
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">Built with:</span> {project.technologies.join(", ")}
-                  </p>
+                  <p className="mt-4 text-[13px] leading-5 text-meta">Built with {project.technologies.join(", ")}</p>
 
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-                    >
-                      <Github className="h-4 w-4" />
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-secondary">
+                      <Github size={16} strokeWidth={1.5} className="text-muted-foreground" />
                       View code
                     </a>
                     {project.demoVideo && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedVideo(project)}
-                        className="inline-flex items-center gap-2 bg-brand rounded-md px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-                      >
-                        <Play className="h-4 w-4" />
+                      <button type="button" onClick={() => setSelectedVideo(project)} className="btn btn-sm btn-yellow">
+                        <Play size={16} strokeWidth={1.5} className="text-muted-foreground" />
                         Watch demo
                       </button>
                     )}
@@ -171,20 +162,14 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <span className="font-semibold text-foreground">Earlier work</span>
+        <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] leading-5">
+          <span className="text-meta">Earlier work</span>
           {earlierWork.map((item) => (
-            <a
-              key={item.title}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-            >
+            <a key={item.title} href={item.url} target="_blank" rel="noopener noreferrer" className="text-link">
               {item.title}
             </a>
           ))}
-        </div>
+        </p>
 
         {selectedVideo && (
           <div
@@ -195,18 +180,18 @@ export function ProjectsSection() {
               role="dialog"
               aria-modal="true"
               aria-label={`${selectedVideo.title} demo`}
-              className="bg-background rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
+              className="bg-card border border-border rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="p-4 border-b border-border flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-foreground">{selectedVideo.title}</h3>
+                <h3 className="text-[16px] leading-6 font-medium text-foreground">{selectedVideo.title}</h3>
                 <button
                   type="button"
                   aria-label="Close demo"
                   onClick={() => setSelectedVideo(null)}
-                  className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="p-2 rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground hover:bg-raised"
                 >
-                  <X className="h-5 w-5" />
+                  <X size={18} strokeWidth={1.5} />
                 </button>
               </div>
               <div className="p-4">

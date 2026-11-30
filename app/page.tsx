@@ -3,23 +3,25 @@ import { AboutSection } from "@/components/about-section"
 import { SkillsSection } from "@/components/skills-section"
 import { ExperienceSection } from "@/components/experience-section"
 import { ProjectsSection } from "@/components/projects-section"
+import { CreatorSection } from "@/components/creator-section"
 import { ContactSection } from "@/components/contact-section"
 import { Navigation } from "@/components/navigation"
-import { CursorGlow } from "@/components/cursor-glow"
+import { PageFx } from "@/components/page-fx"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      <CursorGlow />
+      <PageFx />
       <Navigation />
       <HeroSection />
       <ExperienceSection />
       <ProjectsSection />
       <SkillsSection />
       <AboutSection />
+      <CreatorSection />
       <ContactSection />
-      <footer className="bg-night border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-slate-400">Simran Garg, Birmingham, UK</div>
+      <footer className="bg-foreground">
+        <div className="max-w-6xl mx-auto px-6 py-8 font-mono text-[12px] leading-4 text-white">Simran Garg, Birmingham, UK</div>
       </footer>
     </main>
   )

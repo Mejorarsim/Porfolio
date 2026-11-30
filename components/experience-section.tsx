@@ -80,47 +80,55 @@ export function ExperienceSection() {
     },
   ]
 
-  return (
-    <section id="experience" className="py-12 md:py-16 border-t border-border bg-muted">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground heading-bar">Experience</h2>
-        <p className="mt-3 text-base text-muted-foreground max-w-2xl">
-          3+ years across data engineering, analytics and research
-        </p>
+  const dots = ["bg-red", "bg-yellow", "bg-green"]
 
-        <div className="mt-6 relative">
-          <div aria-hidden="true" className="hidden md:block absolute left-[254px] top-2 bottom-2 w-px bg-border" />
+  return (
+    <section id="experience" className="py-16 md:py-20">
+      <div className="max-w-6xl mx-auto px-6">
+        <Reveal>
+          <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-foreground">
+            <span className="marker">Experience</span>
+          </h2>
+          <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">
+            3+ years across data engineering, analytics and research
+          </p>
+        </Reveal>
+
+        <div className="relative mt-10">
+          <div aria-hidden="true" className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-foreground md:left-[271px]" />
           {experiences.map((exp, index) => (
-            <Reveal key={`${exp.company}-${exp.period}`}>
-              <article className="relative grid gap-x-12 gap-y-3 py-5 md:grid-cols-[240px_1fr]">
+            <Reveal key={`${exp.company}-${exp.period}`} delay={60}>
+              <article className="relative grid gap-x-12 gap-y-3 pb-10 pl-10 md:grid-cols-[248px_1fr] md:gap-x-0 md:pl-0">
                 <span
                   aria-hidden="true"
-                  className={`hidden md:block absolute left-[247px] top-[26px] h-[15px] w-[15px] rounded-full border-[3px] border-[#f2f5f7] ${
-                    index === 0 ? "bg-brand" : "bg-violet-300"
-                  }`}
+                  className={`absolute left-0 top-1 h-4 w-4 rounded-full border-2 border-foreground md:left-[264px] ${dots[index % dots.length]}`}
                 />
                 <div>
-                  <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
+                  <p className="inline-block whitespace-nowrap rounded-full border-2 border-foreground bg-yellow px-3 font-mono text-[12px] leading-6 tabular-nums text-foreground">
                     {exp.period}
                   </p>
-                  <p className="mt-2 text-base font-semibold text-foreground">{exp.company}</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="mt-3 text-[16px] leading-5 font-bold text-foreground">{exp.company}</p>
+                  <p className="mt-1 text-[13px] leading-5 text-meta">
                     {exp.location}
                     {exp.type ? `, ${exp.type}` : ""}
                   </p>
                 </div>
-                <div className="md:pl-6">
-                  <h3 className="text-lg font-semibold tracking-tight text-foreground">{exp.title}</h3>
-                  <ul className="mt-2 space-y-1 list-disc pl-5 marker:text-primary max-w-3xl">
+                <div className="md:pl-16">
+                  <h3 className="text-[20px] leading-6 font-bold text-foreground">{exp.title}</h3>
+                  <ul className="mt-3 space-y-2 list-disc pl-5 marker:text-red max-w-3xl">
                     {exp.description.map((item) => (
                       <li key={item} className="text-[15px] leading-6 text-muted-foreground">
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-                    <span className="font-medium text-foreground">Worked with:</span> {exp.skills.join(", ")}
-                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {exp.skills.map((skill) => (
+                      <li key={skill} className="chip bg-white">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             </Reveal>
