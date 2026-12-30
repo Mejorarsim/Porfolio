@@ -1,0 +1,30 @@
+/* ---------- Query console in the hero ---------- */
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background-color: var(--red);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+.result-in { animation: result-in 320ms var(--ease) both; }
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* graph paper behind the hero, the way a chart canvas looks */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(22, 26, 29, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 26, 29, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret, .result-in { animation: none; }
+}
