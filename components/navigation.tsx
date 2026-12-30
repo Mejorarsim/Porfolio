@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react"
 
 const navItems = [
   { id: "experience", label: "Experience" },
+  { id: "ai", label: "AI and ML" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
@@ -48,7 +49,7 @@ export function Navigation() {
             Simran Garg
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {navItems
               .filter((item) => item.id !== "contact")
               .map((item) => (
