@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react"
 import { ArrowDown, Dices, FileText, Mail, Youtube } from "lucide-react"
-import { PipelineVisual } from "@/components/pipeline-visual"
+import { QueryConsole } from "@/components/query-console"
 import { RotatingWords } from "@/components/rotating-words"
 import { ToolPlayground } from "@/components/tool-playground"
 
@@ -19,6 +19,11 @@ const stack = [
   "Terraform",
   "Kafka",
   "Spark Structured Streaming",
+  "PyTorch",
+  "TensorFlow",
+  "Retrieval Augmented Generation",
+  "Vector Search",
+  "Model Context Protocol",
 ]
 
 // "Surprise me" cycles through these. Ink outlines stay the same in every theme.
@@ -82,11 +87,11 @@ export function HeroSection() {
         <ToolPlayground className="absolute inset-0 hidden lg:block" />
 
         <div className="relative max-w-6xl mx-auto px-6 w-full">
-          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-24 lg:gap-16 items-center">
-            <div data-avoid className="enter relative z-10">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-24 lg:gap-14 items-center">
+            <div data-avoid className="enter relative z-10 min-w-0">
               <p className="inline-flex items-center gap-3 rounded-2xl sm:rounded-full border-2 border-foreground bg-white px-4 py-1 text-[14px] leading-6 font-semibold text-foreground">
-                <span className="ping h-2 w-2 rounded-full bg-green" />
-                Seeking sponsored roles across the UK and Europe
+                <span className="ping h-2 w-2 shrink-0 rounded-full bg-green" />
+                Seeking sponsored data and AI roles across the UK and Europe
               </p>
               <h1 className="mt-6 text-[32px] leading-[1.1] sm:text-[44px] lg:text-[56px] lg:leading-[1.06] font-bold tracking-[-0.03em] text-[color:var(--hero-ink)]">
                 <span aria-label={NAME} className="block whitespace-nowrap">
@@ -97,14 +102,15 @@ export function HeroSection() {
                   ))}
                 </span>
                 <span className="block whitespace-nowrap min-h-[1.1em] text-[color:var(--hero-accent)]">
-                  <RotatingWords words={["data engineer", "Azure data engineer", "analytics engineer", "content creator"]} />
+                  <RotatingWords words={["data engineer", "AI engineer", "Azure data engineer", "content creator"]} />
                 </span>
               </h1>
               <p className="mt-6 max-w-[36rem] text-[18px] leading-7 text-[color:var(--hero-ink)]">
                 I'm a Data Engineer at Central Co-op, where I own an enterprise Azure data platform built on Synapse,
                 Data Factory, Microsoft Fabric and Databricks. I rebuilt 119 tables across 8 schemas onto a Fabric
                 lakehouse, run 600+ source objects through one metadata driven framework and cut a critical workload's
-                runtime by 30%.
+                runtime by 30%. I also come from the model side: deep learning research for my MSc, published NLP
+                papers and computer vision models shipped on AWS.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#contact" className="btn btn-accent">
@@ -127,12 +133,9 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div data-avoid className="relative z-10">
+            <div data-avoid className="relative z-10 min-w-0">
               <SponsorBadge />
-              <div className="pop pop-in rounded-2xl bg-white p-4 md:p-6">
-                <PipelineVisual />
-                <p className="mt-2 text-center text-[13px] leading-5 font-medium text-meta">Click a source to send a record through</p>
-              </div>
+              <QueryConsole />
             </div>
           </div>
         </div>

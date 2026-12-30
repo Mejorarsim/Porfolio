@@ -69,7 +69,7 @@ export function ProjectsSection() {
     },
     {
       title: "Privacy Preserving Deep Learning for Human Activity Recognition",
-      type: "AI/ML Research",
+      type: "AI and ML Research",
       problem:
         "Video models can memorise the people in their training data. This MSc dissertation measured how much accuracy a formal privacy guarantee costs.",
       approach:
@@ -78,6 +78,19 @@ export function ProjectsSection() {
         "The private model reached 62.77% accuracy against 77.23% for the baseline, which puts a number on the trade off so it becomes an explicit decision.",
       technologies: ["Python", "PyTorch", "Opacus", "TensorFlow", "OpenCV", "Differential Privacy"],
       githubUrl: "https://github.com/Mejorarsim/DP-DeepLearning-HAR",
+    },
+    {
+      title: "Intent Classification Chatbot",
+      type: "AI and NLP",
+      problem:
+        "A chatbot has to work out what a message is asking before it can answer. This project builds that intent step from scratch, without a hosted language model.",
+      approach:
+        "Messages are tokenised and lemmatised with NLTK, encoded as a bag of words and passed to a TensorFlow network (two dense layers with dropout, softmax output) that classifies 11 intents. Terminal and desktop interfaces sit on top, with a built in performance test.",
+      result:
+        "98% training accuracy on 98 patterns with an average response time of 0.048 seconds. The training set is small, so the next step is a held out test set and a larger corpus.",
+      technologies: ["Python", "TensorFlow", "Keras", "NLTK", "Tkinter"],
+      githubUrl: "https://github.com/Mejorarsim/AI-Chat-Bot",
+      demoVideo: "/Porfolio/demos/chatbot.mp4",
     },
     {
       title: "Power BI Dashboards",
@@ -97,7 +110,6 @@ export function ProjectsSection() {
     { title: "Bike Rental Management System", url: "https://github.com/Mejorarsim/Bike-Rental-App" },
     { title: "Information Visualization System", url: "https://github.com/Mejorarsim/Information-Visualization" },
     { title: "Geo-Localization Analysis of Tweets", url: "https://github.com/Mejorarsim/Geo-Localization" },
-    { title: "AI Chatbot with Neural Networks", url: "https://github.com/Mejorarsim/AI-Chat-Bot" },
   ]
 
   const sections = (project: Project) => [
@@ -114,7 +126,7 @@ export function ProjectsSection() {
             <span className="marker" style={{ ["--marker" as string]: "#ffd23f" }}>Projects</span>
           </h2>
           <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">
-            Three projects, each with the problem, the approach and what came out of it
+            Four projects across data engineering and AI, each with the problem, the approach and what came out of it
           </p>
         </Reveal>
 

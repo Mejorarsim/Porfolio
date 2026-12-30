@@ -6,16 +6,16 @@ const skillCategories = [
     skills: ["Python", "PySpark", "Spark SQL", "T-SQL", "Advanced SQL", "R"],
   },
   {
+    title: "AI & Machine Learning",
+    skills: ["PyTorch", "TensorFlow", "Scikit-Learn", "Deep Learning", "NLP", "Computer Vision", "OpenCV", "Differential Privacy (Opacus)", "Retrieval Augmented Generation", "Vector Search", "Model Context Protocol"],
+  },
+  {
     title: "Cloud & DevOps",
     skills: ["Azure Synapse Analytics", "Azure Data Factory", "Microsoft Fabric", "Databricks", "Azure Functions", "ADLS Gen2", "Key Vault", "AWS S3/Glue/Redshift", "GCP BigQuery", "Terraform", "Docker", "Azure DevOps", "GitHub Actions", "CI/CD"],
   },
   {
     title: "Data Engineering",
     skills: ["Kimball Star Schemas", "Medallion and Lakehouse", "Delta Lake", "Delta Sharing", "Incremental and Watermark Loads", "CDC", "ELT and ETL", "Kafka", "Spark Structured Streaming", "Airflow", "dbt", "Snowflake"],
-  },
-  {
-    title: "Machine Learning & AI",
-    skills: ["TensorFlow", "Scikit-Learn", "Deep Learning", "Differential Privacy", "Retrieval Augmented Generation", "Vector Search", "Model Context Protocol"],
   },
   {
     title: "Analytics & Governance",
@@ -37,7 +37,7 @@ export function SkillsSection() {
           <h2 className="text-[32px] leading-[1.1] md:text-[40px] font-bold tracking-[-0.02em] text-foreground">
             <span className="marker">Skills</span>
           </h2>
-          <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">The tools I use, grouped by the job they do</p>
+          <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">The tools I use across data platforms and machine learning, grouped by the job they do</p>
         </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
