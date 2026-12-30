@@ -7,9 +7,9 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Simran Garg | Data Engineer, Azure Data Platforms",
+  title: "Simran Garg | Data Engineer and AI Engineer",
   description:
-    "Professional portfolio of Simran Garg, Data Engineer at Central Co-op working on Azure Synapse, Data Factory, Microsoft Fabric and Databricks",
+    "Portfolio of Simran Garg, Data Engineer at Central Co-op working on Azure Synapse, Data Factory, Microsoft Fabric and Databricks, with a background in deep learning, NLP research and computer vision",
 }
 
 export default function RootLayout({
