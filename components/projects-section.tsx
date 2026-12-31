@@ -1,6 +1,7 @@
 "use client"
 
-import { ArrowDown, Github, Play, X } from "lucide-react"
+import { ArrowDown, FileText, Github, Play, X } from "lucide-react"
+import Link from "next/link"
 import { useState } from "react"
 import { Reveal } from "@/components/reveal"
 
@@ -13,38 +14,58 @@ type Project = {
   technologies: string[]
   githubUrl: string
   demoVideo?: string
-  lead?: boolean
+  caseStudy?: string
+  diagram?: "pipeline" | "triage"
 }
 
-const pipelineStages = [
-  { name: "Python generator", detail: "Synthetic retail events as JSON" },
-  { name: "Apache Kafka", detail: "3 topics: transactions, inventory, customer events" },
-  { name: "Spark Structured Streaming", detail: "1 minute tumbling windows, 10 minute watermark" },
-  { name: "PostgreSQL", detail: "Upsert keyed on window and store" },
-  { name: "Streamlit dashboard", detail: "Refreshes every 5 seconds" },
-]
+type Stage = { name: string; detail: string }
 
-function PipelineDiagram() {
+const diagrams: Record<"pipeline" | "triage", { title: string; label: string; stages: Stage[]; note: string }> = {
+  pipeline: {
+    title: "Architecture",
+    label: "Architecture: Python generator to Apache Kafka to Spark Structured Streaming to PostgreSQL to Streamlit dashboard",
+    stages: [
+      { name: "Python generator", detail: "Synthetic retail events as JSON" },
+      { name: "Apache Kafka", detail: "3 topics: transactions, inventory, customer events" },
+      { name: "Spark Structured Streaming", detail: "1 minute tumbling windows, 10 minute watermark" },
+      { name: "PostgreSQL", detail: "Upsert keyed on window and store" },
+      { name: "Streamlit dashboard", detail: "Refreshes every 5 seconds" },
+    ],
+    note: "All services run under Docker Compose",
+  },
+  triage: {
+    title: "How a fix gets made",
+    label: "Flow: read tools, then a checked report, then a proposal, then a named approval, then the executor",
+    stages: [
+      { name: "Read tools", detail: "6 fixed queries on a read only database role" },
+      { name: "Checked report", detail: "Every claim cites an evidence id" },
+      { name: "Proposal", detail: "One per change, with its risk and how to undo it" },
+      { name: "Named approval", detail: "Bound to the table and dates, 30 minutes, single use" },
+      { name: "Executor", detail: "One transaction, then the checks are repeated" },
+    ],
+    note: "Every step is written to an append only audit log",
+  },
+}
+
+function StageDiagram({ kind }: { kind: "pipeline" | "triage" }) {
+  const diagram = diagrams[kind]
   return (
-    <div
-      role="img"
-      aria-label="Architecture: Python generator to Apache Kafka to Spark Structured Streaming to PostgreSQL to Streamlit dashboard"
-    >
-      <p className="text-[13px] leading-5 font-bold text-foreground">Architecture</p>
+    <div role="img" aria-label={diagram.label}>
+      <p className="text-[13px] leading-5 font-bold text-foreground">{diagram.title}</p>
       <div className="mt-3 flex flex-col items-stretch">
-        {pipelineStages.map((stage, index) => (
+        {diagram.stages.map((stage, index) => (
           <div key={stage.name} className="flex flex-col items-center">
             <div className="w-full rounded-lg border-2 border-foreground bg-tint-yellow px-4 py-2">
               <p className="text-[14px] leading-5 text-foreground">{stage.name}</p>
               <p className="font-mono text-[12px] leading-4 text-meta">{stage.detail}</p>
             </div>
-            {index < pipelineStages.length - 1 && (
+            {index < diagram.stages.length - 1 && (
               <ArrowDown size={18} strokeWidth={2.5} className="bounce-y my-1 text-red" aria-hidden="true" />
             )}
           </div>
         ))}
       </div>
-      <p className="mt-3 text-[13px] leading-5 text-meta">All services run under Docker Compose</p>
+      <p className="mt-3 text-[13px] leading-5 text-meta">{diagram.note}</p>
     </div>
   )
 }
@@ -53,6 +74,20 @@ export function ProjectsSection() {
   const [selectedVideo, setSelectedVideo] = useState<Project | null>(null)
 
   const projects: Project[] = [
+    {
+      title: "Data Incident Triage Agent",
+      type: "AI Engineering",
+      problem:
+        "The worst data incidents never raise an error. The pipelines are green and the data is wrong: a table drops out of the nightly load, or a supplier stops sending files. Finding the cause is slow, and a careless rerun can make it worse.",
+      approach:
+        "An agent investigates with six read only tools, each a fixed query on a read only database role, and submits a report that must cite its evidence. Any fix becomes a proposal that a named person approves. The approval is bound to the exact table and dates, lasts 30 minutes and works once. A separate executor makes the change, and every step lands in an append only audit log.",
+      result:
+        "In three live runs of one model on 18 cases, 50 of 54 case runs passed. The four failures stopped with no report and nothing written, and no run changed the warehouse without a used approval. I wrote the cases and the sample is small, so the case study sets out what the numbers do and do not show.",
+      technologies: ["Python", "PostgreSQL", "OpenAI Responses API", "Pydantic", "pytest", "Docker", "GitHub Actions"],
+      githubUrl: "https://github.com/Mejorarsim/data-incident-triage-agent",
+      caseStudy: "/projects/data-incident-triage-agent/",
+      diagram: "triage",
+    },
     {
       title: "Real Time Streaming Pipeline",
       type: "Data Engineering",
@@ -65,7 +100,7 @@ export function ProjectsSection() {
       technologies: ["Apache Kafka", "Spark Structured Streaming", "PostgreSQL", "Streamlit", "Docker", "Python"],
       githubUrl: "https://github.com/Mejorarsim/kafka-spark-streaming-pipeline",
       demoVideo: "/Porfolio/demos/kafka-pipeline.mp4",
-      lead: true,
+      diagram: "pipeline",
     },
     {
       title: "Privacy Preserving Deep Learning for Human Activity Recognition",
@@ -126,16 +161,16 @@ export function ProjectsSection() {
             <span className="marker" style={{ ["--marker" as string]: "#ffd23f" }}>Projects</span>
           </h2>
           <p className="mt-3 text-[16px] leading-6 text-muted-foreground max-w-2xl">
-            Four projects across data engineering and AI, each with the problem, the approach and what came out of it
+            Five projects across data engineering and AI, each with the problem, the approach and what came out of it
           </p>
         </Reveal>
 
         <div className="mt-8 grid lg:grid-cols-2 gap-6">
           {projects.map((project, index) => (
-            <Reveal key={project.title} delay={index * 90} className={project.lead ? "lg:col-span-2" : ""}>
+            <Reveal key={project.title} delay={index * 90} className={project.diagram ? "lg:col-span-2" : ""}>
             <article className="pop pop-hover h-full rounded-2xl bg-card p-6">
-              <div className={project.lead ? "grid md:grid-cols-5 gap-8" : ""}>
-                <div className={project.lead ? "md:col-span-3" : ""}>
+              <div className={project.diagram ? "grid md:grid-cols-5 gap-8" : ""}>
+                <div className={project.diagram ? "md:col-span-3" : ""}>
                   <p className="inline-block rounded-full border-2 border-foreground bg-green px-3 text-[12px] leading-6 font-semibold text-white">{project.type}</p>
                   <h3 className="mt-3 text-[22px] leading-7 font-bold text-foreground text-balance">{project.title}</h3>
 
@@ -151,6 +186,12 @@ export function ProjectsSection() {
                   <p className="mt-4 text-[13px] leading-5 text-meta">Built with {project.technologies.join(", ")}</p>
 
                   <div className="mt-6 flex flex-wrap gap-3">
+                    {project.caseStudy && (
+                      <Link href={project.caseStudy} className="btn btn-sm btn-primary">
+                        <FileText size={16} strokeWidth={1.5} />
+                        Read the case study
+                      </Link>
+                    )}
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-secondary">
                       <Github size={16} strokeWidth={1.5} className="text-muted-foreground" />
                       View code
@@ -163,9 +204,9 @@ export function ProjectsSection() {
                     )}
                   </div>
                 </div>
-                {project.lead && (
+                {project.diagram && (
                   <div className="md:col-span-2">
-                    <PipelineDiagram />
+                    <StageDiagram kind={project.diagram} />
                   </div>
                 )}
               </div>
